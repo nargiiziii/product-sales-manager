@@ -6,9 +6,21 @@ use Illuminate\Database\Eloquent\Model;
 
 class Product extends Model
 {
+    protected $fillable = [
+        'name',
+        'price',
+        'quantity',
+        'is_active'
+    ];
+
     //eloquent orm
-    public function product()
+    public function sales()
     {
-        return $this->belongsTo(Product::class);
+        return $this->hasMany(Sale::class());
+    }
+
+    public function scopeActive($query)
+    {
+        return $query->where('is_active', true);
     }
 }

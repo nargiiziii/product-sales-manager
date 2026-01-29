@@ -2,32 +2,30 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\StoreSaleRequest;
+use App\Models\Product;
+use App\Models\Sale;
 use Illuminate\Http\Request;
+
+use function Symfony\Component\Clock\now;
 
 class SaleController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
-    {
-        //
-    }
-
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
 
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(StoreSaleRequest $request)
     {
-        //
+        $product = Product::findOrFail($request->product_id);
+        $total = $product->price * $request->quantity;
+
+        return Sale::create([
+            'product_id' => $product->id,
+            'quantity' => $request->quantity,
+            'total_price' => $total,
+            'sold_at' => now()
+        ]);
     }
 
     /**

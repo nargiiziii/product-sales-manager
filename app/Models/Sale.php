@@ -6,9 +6,16 @@ use Illuminate\Database\Eloquent\Model;
 
 class Sale extends Model
 {
+    protected $fillable = [
+        'product_id',
+        'quantity',
+        'total_price',
+        'sold_at'
+    ];
+    
     //eloquent orm
-    public function sales()
+    public function product()
     {
-        return $this->hasMany(Sale::class());
+        return $this->belongsTo(Product::class);
     }
 }
